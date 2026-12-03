@@ -1,0 +1,27 @@
+/* style.css — bingkai halaman JATUH KATA (gamenya sendiri digambar di canvas). */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #1a0f2e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f5ead6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage { text-align: center; padding: 12px; }
+canvas {
+  display: block;
+  width: min(1280px, 96vw);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  background: #2b1a4e;
+}
+.hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: rgba(245, 234, 214, 0.75);
+}
