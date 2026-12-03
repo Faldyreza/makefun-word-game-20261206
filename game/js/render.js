@@ -266,7 +266,7 @@ function drawTopBar(ctx, state) {
   ctx.fillText("JATUH KATA", 64, 56);
   ctx.fillStyle = "#ffd23c";
   ctx.font = "bold 18px sans-serif";
-  ctx.fillText("★ BLITZ 90 DETIK — huruf jatuh, rangkai kata sebelum sumur penuh!", 300, 50);
+  ctx.fillText("★ BLITZ 90 DETIK — huruf jatuh, rangkai kata!", 300, 50);
   // Indikator bahaya.
   if (state.screen === "play") {
     const h = state.stackHeight;
@@ -275,7 +275,7 @@ function drawTopBar(ctx, state) {
       ctx.fillStyle = blink ? "#ff6b5e" : "#ffb84d";
       ctx.font = "bold 20px sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText("⚠ SUMUR HAMPIR PENUH — BERSIHKAN UBIN!", 1216, 54);
+      ctx.fillText("⚠ SUMUR HAMPIR PENUH!", 1216, 54);
       ctx.textAlign = "left";
     }
   }

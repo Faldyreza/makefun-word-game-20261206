@@ -10,10 +10,10 @@ body {
   align-items: center;
   justify-content: center;
 }
-.stage { text-align: center; padding: 12px; }
+.stage { text-align: center; padding: 0; }
 canvas {
   display: block;
-  width: min(1280px, 96vw);
+  width: min(1280px, 100vw);
   height: auto;
   border-radius: 14px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
