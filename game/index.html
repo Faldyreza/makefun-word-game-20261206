@@ -3,15 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JATUH KATA — game kata Blitz 90 detik</title>
-<link rel="icon" href="data:,">
+<title>RANTAI KATA — Game Kata Berantai</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="stage">
-  <canvas id="game" width="1280" height="800" aria-label="JATUH KATA — game kata: huruf jatuh, rangkai kata sebelum sumur penuh"></canvas>
-  <p class="hint">JATUH KATA — huruf jatuh, rangkai kata sebelum sumur penuh. Klik ubin atau ketik huruf, ENTER untuk kirim kata. P jeda, R ulang, M bisu.</p>
-</main>
-<script type="module" src="js/main.js"></script>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">RANTAI KATA</div>
+    <div class="stats">
+      <div class="stat"><span class="label">SKOR</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">LEVEL</span><span class="value" id="level">1</span></div>
+      <div class="stat"><span class="label">RANTAI</span><span class="value" id="chain">x1</span></div>
+      <div class="stat"><span class="label">KATA</span><span class="value" id="words">0</span></div>
+    </div>
+  </header>
+
+  <section class="required">
+    <span class="required-label">HURUF WAJIB</span>
+    <span class="required-letter" id="req-letter">BEBAS</span>
+    <span class="required-hint">Kata berikutnya harus diawali huruf ini</span>
+  </section>
+
+  <section class="timer" aria-label="Sisa waktu">
+    <div class="timer-fill" id="timer-fill"></div>
+    <span class="timer-text" id="timer-text">25 dtk</span>
+  </section>
+
+  <main class="board">
+    <div class="grid" id="grid" role="grid" aria-label="Papan huruf 5 kali 5"></div>
+    <div class="word-line">
+      <span class="word-label">KATA:</span>
+      <span class="current-word" id="current-word">—</span>
+    </div>
+    <div class="message" id="message"></div>
+    <div class="controls">
+      <button type="button" id="btn-submit" class="btn primary">Kirim kata</button>
+      <button type="button" id="btn-clear" class="btn">Hapus</button>
+      <button type="button" id="btn-hint" class="btn">Hint (3)</button>
+    </div>
+    <p class="keys">Keyboard: Enter = kirim &nbsp;·&nbsp; Backspace = hapus &nbsp;·&nbsp; H = hint</p>
+  </main>
+
+  <section class="howto" id="howto" role="dialog" aria-label="Cara main">
+    <div class="howto-card">
+      <h1>RANTAI KATA</h1>
+      <p class="tagline">Satu huruf mengikat kata berikutnya. Seberapa panjang rantaimu?</p>
+      <ol class="rules">
+        <li><b>Klik ubin bersebelahan</b> (8 arah) untuk merangkai kata, minimal 3 huruf.</li>
+        <li><b>HURUF WAJIB:</b> setiap kata baru harus diawali <b>huruf terakhir</b> kata sebelumnya.</li>
+        <li><b>Ubin digraf</b> NG / NY / SY / KH = satu ubin dua huruf, nilai bonus.</li>
+        <li><b>Ubin emas</b> menggandakan skor kata itu (x2).</li>
+        <li><b>Rantai berantai:</b> kata valid beruntun menaikkan pengali x1 sampai x5. Satu kata salah meresetnya.</li>
+        <li><b>Endless:</b> tiap kata berpacu dengan timer. Tiap 4 kata naik level dan timer makin ketat (25 dtk, min 10 dtk). Waktu habis = selesai.</li>
+        <li><b>Hint 3x</b> menyorot satu kata valid di papan. Papan selalu punya jalan — tidak ada jalan buntu.</li>
+      </ol>
+      <p class="controls-note">Mouse: klik ubin &amp; tombol &nbsp;·&nbsp; Keyboard: Enter kirim, Backspace hapus, H hint</p>
+      <button type="button" id="btn-start" class="btn primary big">MULAI MAIN</button>
+    </div>
+  </section>
+
+  <section class="gameover hidden" id="gameover" role="dialog" aria-label="Permainan selesai">
+    <div class="howto-card">
+      <h2>WAKTU HABIS!</h2>
+      <p class="tagline">Rantaimu putus di sini. Main lagi dan kalahkan skormu.</p>
+      <div class="final-stats">
+        <div class="final-stat"><span class="label">SKOR AKHIR</span><span class="value" id="over-score">0</span></div>
+        <div class="final-stat"><span class="label">KATA DITEMUKAN</span><span class="value" id="over-words">0</span></div>
+        <div class="final-stat"><span class="label">RANTAI TERBAIK</span><span class="value" id="over-chain">x1</span></div>
+        <div class="final-stat"><span class="label">LEVEL</span><span class="value" id="over-level">1</span></div>
+      </div>
+      <button type="button" id="btn-again" class="btn primary big">MAIN LAGI</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

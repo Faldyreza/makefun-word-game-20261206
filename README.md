@@ -4,16 +4,17 @@
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/Faldyreza/makefun-word-game-20261206/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/Faldyreza/makefun-word-game-20261206/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-**JATUH KATA** — game kata Blitz 90 detik: huruf jatuh seperti hujan ke sumur 7 kolom, pemain merangkai kata Indonesia dari ubin yang bersebelahan sebelum sumur penuh. Kata valid membersihkan ubin dan memberi skor (panjang² × 10), bonus rantai ×2 bila huruf pertama kata baru sama dengan huruf terakhir kata sebelumnya, dan ubin emas memberi +50.
+**RANTAI KATA** — game kata berantai tanpa akhir: di papan 5x5, pemain merangkai kata Indonesia dari ubin yang bersebelahan. Twist-nya: setiap kata baru WAJIB diawali huruf terakhir kata sebelumnya (HURUF WAJIB tampil besar di layar). Ubin digraf NG / NY / SY / KH bernilai bonus, ubin emas menggandakan skor kata, kata valid beruntun menaikkan pengali rantai sampai x5, dan mode Endless mengetatkan timer tiap naik level (25 detik, minimal 10 detik). Hint 3x menyorot satu kata valid; papan selalu punya jalan, tidak ada jalan buntu.
 
 ## Run it
 
 ```sh
-node serve.ts
+# layani folder game/ sebagai file statis, lalu buka di browser:
+python3 -m http.server 8080 --directory game
 # buka http://localhost:8080
 ```
 
-Tidak ada build step, tidak ada network — file statis di `game/`, semua seni dan suara prosedural (canvas 2D + WebAudio). Main dengan mouse dan keyboard: klik ubin atau ketik huruf, ENTER kirim kata, Backspace batalkan, Esc kosongkan, P jeda, R ulang, M bisu.
+Tidak ada build step, tidak ada network — file statis di `game/`. Main dengan mouse dan keyboard: klik ubin bersebelahan, Enter kirim kata, Backspace hapus pilihan, H hint.
 
 ---
 
